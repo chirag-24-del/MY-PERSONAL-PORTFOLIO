@@ -1,0 +1,675 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chirag Taneja | Software Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: 59 130 246;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+        }
+
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover {
+            color: rgb(59 130 246);
+            transform: translateY(-2px);
+        }
+
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: rgb(59 130 246);
+            bottom: -8px;
+            left: 0;
+            border-radius: 9999px;
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: rgb(30 41 59);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, rgb(59 130 246), rgb(147 197 253));
+            transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background: rgb(15 23 42);
+            border: 3px solid rgb(59 130 246);
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="tail-container bg-slate-950 text-slate-200 overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-slate-800">
+        <div class="max-w-screen-xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-9 h-9 bg-blue-600 rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-inner">CT</div>
+                <span class="heading-font text-2xl font-semibold tracking-tighter">Chirag Taneja</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                <a href="#about" onclick="smoothScrollTo('about')" class="nav-link text-slate-300 hover:text-white">About</a>
+                <a href="#skills" onclick="smoothScrollTo('skills')" class="nav-link text-slate-300 hover:text-white">Skills</a>
+                <a href="#experience" onclick="smoothScrollTo('experience')" class="nav-link text-slate-300 hover:text-white">Experience</a>
+                <a href="#projects" onclick="smoothScrollTo('projects')" class="nav-link text-slate-300 hover:text-white">Projects</a>
+                <a href="#education" onclick="smoothScrollTo('education')" class="nav-link text-slate-300 hover:text-white">Education</a>
+            </div>
+            
+            <div class="flex items-center gap-x-4">
+                <a href="https://github.com/chirag-24-del" target="_blank" 
+                   class="w-10 h-10 flex items-center justify-center rounded-2xl hover:bg-slate-800 transition-colors">
+                    <i class="fa-brands fa-github text-2xl"></i>
+                </a>
+                <a href="#contact" onclick="smoothScrollTo('contact')"
+                   class="px-6 py-3 bg-blue-600 hover:bg-blue-500 transition-all rounded-3xl text-sm font-semibold flex items-center gap-x-2">
+                    <span>Contact Me</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+                <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden fixed inset-0 bg-slate-950 z-50 pt-20 px-6">
+            <div class="flex flex-col gap-y-6 text-lg font-medium">
+                <a href="#about" onclick="toggleMobileMenu()" class="nav-link">About</a>
+                <a href="#skills" onclick="toggleMobileMenu()" class="nav-link">Skills</a>
+                <a href="#experience" onclick="toggleMobileMenu()" class="nav-link">Experience</a>
+                <a href="#projects" onclick="toggleMobileMenu()" class="nav-link">Projects</a>
+                <a href="#education" onclick="toggleMobileMenu()" class="nav-link">Education</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="nav-link">Contact</a>
+                
+                <div class="pt-6 border-t border-slate-800">
+                    <a href="https://github.com/chirag-24-del" target="_blank" 
+                       class="flex items-center gap-x-3 text-slate-400">
+                        <i class="fa-brands fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="max-w-screen-xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="pt-12 md:pt-0">
+                <div class="inline-flex items-center gap-x-2 bg-slate-900 border border-slate-700 rounded-3xl px-5 py-2 text-sm mb-6">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    <span class="text-emerald-400 font-medium">Available for opportunities</span>
+                </div>
+                
+                <h1 class="heading-font text-6xl md:text-7xl font-semibold tracking-tighter leading-none mb-4">
+                    Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">Chirag Taneja</span>
+                </h1>
+                
+                <p class="text-3xl md:text-4xl text-slate-400 font-light mb-6">Aspiring Software Engineer</p>
+                
+                <p class="max-w-md text-lg text-slate-400 mb-10">
+                    "Building digital experiences that matter." Passionate about clean code, modern web technologies, and solving real-world problems.
+                </p>
+                
+                <div class="flex items-center gap-x-4">
+                    <a href="#projects" onclick="smoothScrollTo('projects')"
+                       class="px-8 py-4 bg-white text-slate-900 hover:bg-slate-100 transition-all rounded-3xl font-semibold flex items-center gap-x-3 text-lg shadow-xl shadow-blue-500/20">
+                        View My Work
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                    
+                    <a href="https://drive.google.com/file/d/1example/view" target="_blank" 
+                       class="px-8 py-4 border border-slate-400 hover:border-white transition-all rounded-3xl font-medium flex items-center gap-x-3">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Resume</span>
+                    </a>
+                </div>
+                
+                <div class="mt-12 flex items-center gap-x-8 text-sm">
+                    <div>
+                        <div class="text-blue-400 text-3xl font-semibold">3+</div>
+                        <div class="text-slate-400">Internships</div>
+                    </div>
+                    <div>
+                        <div class="text-blue-400 text-3xl font-semibold">10+</div>
+                        <div class="text-slate-400">Projects</div>
+                    </div>
+                    <div>
+                        <div class="text-blue-400 text-3xl font-semibold">DSA</div>
+                        <div class="text-slate-400">Practiced</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hero Visual -->
+            <div class="hidden md:flex justify-center relative">
+                <div class="relative">
+                    <div class="w-80 h-80 bg-gradient-to-br from-blue-500 via-cyan-400 to-violet-500 rounded-[4rem] rotate-12 absolute -inset-6 opacity-20 blur-3xl"></div>
+                    <img src="wp.jpeg" alt="Chirag Taneja" 
+                         class="w-80 h-80 object-cover rounded-[3rem] shadow-2xl border-8 border-slate-900 relative z-10" style="height: 300px;">
+                    <br><br>
+                    <!-- Floating badges -->
+                    <!-- <div class="absolute -top-6 -right-6 glass px-5 py-3 rounded-3xl shadow-xl flex items-center gap-x-3 text-sm">
+                        <i class="fa-solid fa-code text-blue-400"></i>
+                        <div>
+                            <div class="font-semibold">React.js</div> -->
+                            <br><br>
+                            <!-- <div class="text-xs text-slate-400">Expert</div> -->
+                        </div>
+                    </div>
+                    
+                    <div class="absolute -bottom-6 -left-8 glass px-6 py-4 rounded-3xl shadow-xl">
+                        <div class="flex items-center gap-x-1 text-emerald-400">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span class="text-sm font-medium">Open to work</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center gap-y-1 text-slate-400">
+            <div class="text-xs tracking-widest">SCROLL TO EXPLORE</div>
+            <i class="fa-solid fa-chevron-down animate-bounce"></i>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24 bg-slate-900">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5">
+                    <div class="sticky top-28">
+                        <span class="px-4 py-2 bg-blue-950 text-blue-400 text-sm font-medium rounded-3xl">01 / ABOUT ME</span>
+                        <h2 class="heading-font text-5xl font-semibold tracking-tighter mt-6 leading-none">Turning ideas into elegant digital solutions</h2>
+                        <div class="h-1 w-16 bg-blue-500 mt-8"></div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-7 text-slate-300 leading-relaxed text-lg">
+                    <p class="mb-6">
+                        Computer Science student with hands-on experience in frontend development and web application projects through internships. 
+                        Strong understanding of data structures, object-oriented programming, and database management.
+                    </p>
+                    <p>
+                        I thrive on building clean, responsive interfaces and scalable applications. Currently pursuing B.Tech in Computer Science and 
+                        constantly improving my skills through real-world projects, competitive programming, and open-source contributions.
+                    </p>
+                    
+                    <div class="mt-12 grid grid-cols-3 gap-6">
+                        <div>
+                            <div class="text-blue-400 text-4xl font-semibold">Delhi</div>
+                            <div class="text-slate-400 text-sm">Based in</div>
+                        </div>
+                        <div>
+                            <div class="text-blue-400 text-4xl font-semibold">2026</div>
+                            <div class="text-slate-400 text-sm">Graduating</div>
+                        </div>
+                        <div>
+                            <div class="text-blue-400 text-4xl font-semibold">∞</div>
+                            <div class="text-slate-400 text-sm">Learning</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="py-24 bg-slate-950">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="px-4 py-2 bg-blue-950 text-blue-400 text-sm font-medium rounded-3xl">02 / SKILLS</span>
+                <h2 class="heading-font text-5xl font-semibold tracking-tighter mt-4">Tools &amp; Technologies</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- Technical Skills -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-8 flex items-center gap-x-3">
+                        <i class="fa-solid fa-laptop-code text-blue-400"></i>
+                        Technical Stack
+                    </h3>
+                    <div class="space-y-8">
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-medium">C / C++</span>
+                                <span class="text-slate-400">85%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress w-[90%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-medium">JavaScript / React.js</span>
+                                <span class="text-slate-400">70%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress w-[85%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-medium">HTML / CSS</span>
+                                <span class="text-slate-400">95%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress w-[95%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-medium">MySQL</span>
+                                <span class="text-slate-400">80%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress w-[80%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-medium">Python</span>
+                                <span class="text-slate-400">75%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress w-[75%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Other Skills -->
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="glass p-8 rounded-3xl card-hover border border-slate-700">
+                        <i class="fa-solid fa-database text-4xl text-blue-400 mb-6"></i>
+                        <div class="font-semibold text-xl">Database</div>
+                        <div class="text-slate-400">MySQL</div>
+                    </div>
+                    <div class="glass p-8 rounded-3xl card-hover border border-slate-700">
+                        <i class="fa-solid fa-diagram-project text-4xl text-blue-400 mb-6"></i>
+                        <div class="font-semibold text-xl">DSA</div>
+                        <div class="text-slate-400">Arrays • Strings • Stacks • Queues • Linked List • STL</div>
+                    </div>
+                    <div class="glass p-8 rounded-3xl card-hover border border-slate-700">
+                        <i class="fa-solid fa-palette text-4xl text-blue-400 mb-6"></i>
+                        <div class="font-semibold text-xl">UI/UX</div>
+                        <div class="text-slate-400"> • Canva  • ClipChamp</div>
+                    </div>
+                    <div class="glass p-8 rounded-3xl card-hover border border-slate-700">
+                        <i class="fa-solid fa-server text-4xl text-blue-400 mb-6"></i>
+                        <div class="font-semibold text-xl">Frontend Basics</div>
+                        <div class="text-slate-400">JavaScript • React.JS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="py-24 bg-slate-900">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="px-4 py-2 bg-blue-950 text-blue-400 text-sm font-medium rounded-3xl">03 / EXPERIENCE</span>
+                    <h2 class="heading-font text-5xl font-semibold tracking-tighter mt-4">Professional Journey</h2>
+                </div>
+            </div>
+            
+            <div class="space-y-12">
+                <!-- Experience 1 -->
+                <div class="grid md:grid-cols-12 gap-8 items-start">
+                    <div class="md:col-span-3">
+                        <div class="text-slate-400">Jun 2025 — Aug 2025</div>
+                        <div class="font-semibold text-lg mt-1">Kreativan Technologies</div>
+                        <div class="text-blue-400">Chandigarh</div>
+                    </div>
+                    <div class="md:col-span-9">
+                        <div class="glass p-8 rounded-3xl card-hover">
+                            <div class="flex items-center gap-x-4 mb-6">
+                                <div class="text-4xl">💼</div>
+                                <div>
+                                    <div class="font-semibold text-2xl">Software Development Intern</div>
+                                    <div class="text-slate-400">Full Stack Web Development</div>
+                                </div>
+                            </div>
+                            <ul class="space-y-4 text-slate-300">
+                                <li class="flex gap-x-3">
+                                    <span class="text-blue-400 mt-1">•</span>
+                                    Collaborated with team to design and develop web applications
+                                </li>
+                                <li class="flex gap-x-3">
+                                    <span class="text-blue-400 mt-1">•</span>
+                                    Built multiple application clones using HTML, CSS, JavaScript, and React.js
+                                </li>
+                                <li class="flex gap-x-3">
+                                    <span class="text-blue-400 mt-1">•</span>
+                                    Gained hands-on experience with modern frameworks and tools
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Experience 2 -->
+                <div class="grid md:grid-cols-12 gap-8 items-start">
+                    <div class="md:col-span-3">
+                        <div class="text-slate-400">Jun 2024 — Jul 2024</div>
+                        <div class="font-semibold text-lg mt-1">Pyramine Corporate Services</div>
+                    </div>
+                    <div class="md:col-span-9">
+                        <div class="glass p-8 rounded-3xl card-hover">
+                            <div class="flex items-center gap-x-4 mb-6">
+                                <div class="text-4xl">💻</div>
+                                <div>
+                                    <div class="font-semibold text-2xl">Frontend Development Intern</div>
+                                </div>
+                            </div>
+                            <ul class="space-y-4 text-slate-300">
+                                <li class="flex gap-x-3">
+                                    <span class="text-blue-400 mt-1">•</span>
+                                    Assisted in debugging and optimizing frontend code
+                                </li>
+                                <li class="flex gap-x-3">
+                                    <span class="text-blue-400 mt-1">•</span>
+                                    Worked on UI enhancements and functionality improvements
+                                </li>
+                                <li class="flex gap-x-3">
+                                    <span class="text-blue-400 mt-1">•</span>
+                                    Strengthened understanding of modern frontend practices
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="py-24 bg-slate-950">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="px-4 py-2 bg-blue-950 text-blue-400 text-sm font-medium rounded-3xl">04 / PROJECTS</span>
+                <h2 class="heading-font text-5xl font-semibold tracking-tighter mt-4">Featured Work</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Project Card -->
+                <div class="glass rounded-3xl overflow-hidden card-hover border border-slate-700">
+                    <div class="h-64 bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center text-7xl">
+                        🛒
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-2xl font-semibold">E-Commerce Website Clone</h3>
+                                <div class="text-blue-400 text-sm mt-1">2025 • HTML, CSS, JavaScript</div>
+                            </div>
+                            <a href="#" class="text-xs px-4 py-2 border border-blue-400 text-blue-400 rounded-3xl hover:bg-blue-950 transition-colors">View Live</a>
+                        </div>
+                        <p class="mt-6 text-slate-300">
+                            Developed a fully responsive e-commerce platform replicating core functionalities of modern websites. 
+                            Includes product filtering, cart system, and smooth animations.
+                        </p>
+                        <div class="flex gap-x-2 mt-8">
+                            <span class="text-xs bg-slate-800 px-4 py-2 rounded-3xl">HTML</span>
+                            <span class="text-xs bg-slate-800 px-4 py-2 rounded-3xl">CSS</span>
+                            <span class="text-xs bg-slate-800 px-4 py-2 rounded-3xl">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- More projects can be added -->
+                <div class="glass rounded-3xl overflow-hidden card-hover border border-slate-700 flex flex-col">
+                    <div class="flex-1 p-8 flex flex-col justify-center items-center text-center border-b border-slate-700">
+                        <div class="text-6xl mb-6">🚀</div>
+                        <h3 class="text-2xl font-semibold">More Projects on GitHub</h3>
+                        <p class="text-slate-400 mt-3 max-w-xs">Explore all my clones, DSA solutions and experimental projects.</p>
+                    </div>
+                    <a href="https://github.com/chirag-24-del" target="_blank" 
+                       class="py-8 text-center text-blue-400 hover:text-blue-300 font-medium flex items-center justify-center gap-x-3">
+                        VISIT GITHUB
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="py-24 bg-slate-900">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-16">
+                    <span class="px-4 py-2 bg-blue-950 text-blue-400 text-sm font-medium rounded-3xl">05 / EDUCATION</span>
+                    <h2 class="heading-font text-5xl font-semibold tracking-tighter mt-4">Academic Background</h2>
+                </div>
+                
+                <div class="space-y-10">
+                    <div class="flex gap-8">
+                        <div class="w-28 text-right shrink-0">
+                            <div class="text-sm text-slate-400">2022 — 2026</div>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Bachelor of Technology (B.Tech) - Computer Science</div>
+                            <div class="text-blue-400">Shri Balwant Institute of Technology, GGSIPU</div>
+                            <div class="text-slate-400 text-sm mt-2">Pursuing • Delhi NCR</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-8">
+                        <div class="w-28 text-right shrink-0">
+                            <div class="text-sm text-slate-400">2022</div>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Senior Secondary (Science Stream)</div>
+                            <div class="text-blue-400">St. Andrews Scots Sr. Secondary School • CBSE</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-8">
+                        <div class="w-28 text-right shrink-0">
+                            <div class="text-sm text-slate-400">2020</div>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Matriculation</div>
+                            <div class="text-blue-400">St. Andrews Scots Sr. Secondary School • CBSE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24 bg-slate-950 relative">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-20">
+                <div>
+                    <h2 class="heading-font text-5xl font-semibold tracking-tighter">Let's build something great together</h2>
+                    <p class="mt-8 text-slate-400 text-lg max-w-md">
+                        Whether it's a new project, internship opportunity, or just a quick chat about tech — I'm always excited to connect.
+                    </p>
+                    
+                    <div class="mt-16 space-y-6">
+                        <a href="mailto:chirag.6taneja@gmail.com" 
+                           class="flex items-center gap-x-6 group">
+                            <div class="w-12 h-12 bg-slate-800 rounded-2xl flex items-center justify-center text-2xl group-hover:bg-blue-600 transition-colors">✉️</div>
+                            <div>
+                                <div class="font-medium">Email</div>
+                                <div class="text-slate-400">chirag.6taneja@gmail.com</div>
+                            </div>
+                        </a>
+                        
+                        <a href="tel:+917838636212" 
+                           class="flex items-center gap-x-6 group">
+                            <div class="w-12 h-12 bg-slate-800 rounded-2xl flex items-center justify-center text-2xl group-hover:bg-blue-600 transition-colors">📱</div>
+                            <div>
+                                <div class="font-medium">Phone</div>
+                                <div class="text-slate-400">+91 78386 36212</div>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <div class="mt-20 flex gap-x-8 text-3xl">
+                        <a href="https://github.com/chirag-24-del" target="_blank" class="hover:text-blue-400 transition-colors"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="hover:text-blue-400 transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Simple Contact Form -->
+                <div class="glass p-10 rounded-3xl">
+                    <form id="contact-form" class="space-y-8">
+                        <div>
+                            <label class="block text-sm text-slate-400 mb-2">Your Name</label>
+                            <input type="text" id="name" required
+                                   class="w-full bg-slate-900 border border-slate-700 focus:border-blue-500 rounded-3xl px-7 py-5 outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-slate-400 mb-2">Email Address</label>
+                            <input type="email" id="email" required
+                                   class="w-full bg-slate-900 border border-slate-700 focus:border-blue-500 rounded-3xl px-7 py-5 outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-slate-400 mb-2">Message</label>
+                            <textarea id="message" rows="5" required
+                                      class="w-full bg-slate-900 border border-slate-700 focus:border-blue-500 rounded-3xl px-7 py-5 outline-none resize-none transition-colors"></textarea>
+                        </div>
+                        <button type="submit"
+                                class="w-full py-6 bg-blue-600 hover:bg-blue-500 transition-all rounded-3xl text-lg font-semibold">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-12 border-t border-slate-900">
+        <div class="max-w-screen-xl mx-auto px-6 text-center text-slate-500 text-sm">
+            <p>© 2026 Chirag Taneja. Crafted with passion and clean code.</p>
+            <p class="mt-2">Made with ❤️ using HTML, Tailwind &amp; JavaScript</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already included
+        
+        function smoothScrollTo(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                const navHeight = 80;
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.scrollY - navHeight;
+                
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Animate skill bars when in view
+        function animateSkills() {
+            const bars = document.querySelectorAll('.skill-progress');
+            bars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        }
+        
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            const originalText = btn.textContent;
+            
+            btn.textContent = 'Message Sent!';
+            btn.style.backgroundColor = '#10b981';
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.backgroundColor = '';
+                this.reset();
+            }, 3000);
+        });
+        
+        // Intersection Observer for animations
+        window.addEventListener('load', () => {
+            // Trigger skill animation when scrolled into view
+            const skillsSection = document.getElementById('skills');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateSkills();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            if (skillsSection) observer.observe(skillsSection);
+            
+            // Keyboard shortcut hint
+            console.log('%c👋 Hi there! Thanks for checking out my portfolio.', 'color: #60a5fa; font-size: 13px;');
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('mobile-menu');
+            if (!e.target.closest('nav') && !menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
+```
